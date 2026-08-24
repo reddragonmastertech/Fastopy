@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Useful Click-to-Copy Texts</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2a37;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #0f9d58;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px 28px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .sidebar, .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .sidebar {
+      position: sticky;
+      top: 16px;
+      padding: 12px;
+    }
+    .side-title { margin: 0 0 10px; font-size: 1rem; }
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .category-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .category-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .category-btn.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 1.5rem; margin: 0; }
+    .sub {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: #e5e7eb;
+      color: #111827;
+    }
+    .btn.primary { background: var(--primary); color: #fff; }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .btn.danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .item { padding: 12px; }
+    .top-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .subject-wrap {
+      margin-bottom: 0;
+      flex: 1;
+      min-width: 0;
+    }
+    .subject-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-bottom: 0;
+      flex-wrap: wrap;
+    }
+    .display {
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 0;
+      height: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #f9fafb;
+      cursor: pointer;
+    }
+    .display:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .display.collapsed {
+      max-height: calc(1.4em * 5 + 24px);
+      overflow: hidden;
+    }
+    .toggle-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 0.88rem;
+      padding: 0;
+      text-decoration: underline;
+    }
+    textarea.editor {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      line-height: 1.4;
+      overflow: auto;
+    }
+    .status {
+      margin-top: 14px;
+      min-height: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .status.ok { color: var(--success); }
+    .status.err { color: var(--danger); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal {
+      width: min(420px, calc(100vw - 24px));
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+    }
+    .modal h2 { margin: 0 0 10px; font-size: 1.1rem; }
+    .modal input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="layout">
+      <aside class="sidebar">
+        <h2 class="side-title">Categories</h2>
+        <div id="categoryList" class="category-list"></div>
+        <div class="category-actions">
+          <button id="newCategoryBtn" class="btn primary" type="button">+ New</button>
+          <button id="renameCategoryBtn" class="btn" type="button">Rename</button>
+          <button id="deleteCategoryBtn" class="btn danger" type="button">Delete</button>
+        </div>
+      </aside>
+
+      <section>
+        <div class="header">
+          <div>
+            <h1>Useful Click-to-Copy Texts</h1>
+            <div id="activeCategoryLabel" class="sub">Category: </div>
+          </div>
+          <div class="header-actions">
+            <button id="exportBtn" class="btn" type="button">Export JSON</button>
+            <button id="importBtn" class="btn" type="button">Import JSON</button>
+            <button id="addBtn" class="btn primary" type="button">+ Add New Field</button>
+            <input id="importInput" type="file" accept=".json,application/json" hidden />
+          </div>
+        </div>
+        <section id="list" class="grid"></section>
+        <div id="status" class="status"></div>
+      </section>
+    </div>
+
+    <div id="categoryModal" class="modal-backdrop">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newCategoryTitle">
+        <h2 id="newCategoryTitle">Create Category</h2>
+        <input id="categoryNameInput" type="text" placeholder="Category name" />
+        <div class="modal-actions">
+          <button id="cancelCategoryBtn" class="btn" type="button">Cancel</button>
+          <button id="saveCategoryBtn" class="btn primary" type="button">Create</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "clipboard_fields_v1";
+    const DEFAULT_CATEGORY_NAME = "General";
+
+    const listEl = document.getElementById("list");
+    const addBtn = document.getElementById("addBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const importBtn = document.getElementById("importBtn");
+    const importInput = document.getElementById("importInput");
+    const statusEl = document.getElementById("status");
+    const categoryListEl = document.getElementById("categoryList");
+    const newCategoryBtn = document.getElementById("newCategoryBtn");
+    const renameCategoryBtn = document.getElementById("renameCategoryBtn");
+    const deleteCategoryBtn = document.getElementById("deleteCategoryBtn");
+    const activeCategoryLabelEl = document.getElementById("activeCategoryLabel");
+    const categoryModalEl = document.getElementById("categoryModal");
+    const categoryNameInputEl = document.getElementById("categoryNameInput");
+    const saveCategoryBtn = document.getElementById("saveCategoryBtn");
+    const cancelCategoryBtn = document.getElementById("cancelCategoryBtn");
+
+    const state = loadState();
+    ensureStateIntegrity();
+    render();
+
+    addBtn.addEventListener("click", () => {
+      state.fields.push({ id: createId(), categoryId: state.activeCategoryId, subject: "", text: "", expanded: false });
+      saveState();
+      renderFields();
+      showStatus("New field created.");
+    });
+
+    newCategoryBtn.addEventListener("click", openCategoryModal);
+    renameCategoryBtn.addEventListener("click", renameActiveCategory);
+    deleteCategoryBtn.addEventListener("click", deleteActiveCategory);
+    cancelCategoryBtn.addEventListener("click", closeCategoryModal);
+    saveCategoryBtn.addEventListener("click", createCategoryFromModal);
+    categoryModalEl.addEventListener("click", (e) => { if (e.target === categoryModalEl) closeCategoryModal(); });
+    categoryNameInputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") createCategoryFromModal();
+      if (e.key === "Escape") closeCategoryModal();
+    });
+
+    exportBtn.addEventListener("click", async () => {
+      try {
+        const backup = {
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          categories: state.categories,
+          activeCategoryId: state.activeCategoryId,
+          fields: state.fields.map((f) => ({ id: f.id, categoryId: f.categoryId, subject: f.subject || "", text: f.text || "" }))
+        };
+        const fileName = "clipboard-backup-" + formatDateForFile(new Date()) + ".json";
+        await saveBackupJson(fileName, JSON.stringify(backup, null, 2));
+        showStatus("Backup exported.");
+      } catch {
+        showStatus("Export failed.", "err");
+      }
+    });
+
+    importBtn.addEventListener("click", () => {
+      importInput.value = "";
+      importInput.click();
+    });
+
+    importInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const imported = normalizeImportedState(parsed);
+        if (imported.fields.length === 0) {
+          imported.fields.push({ id: createId(), categoryId: imported.activeCategoryId, subject: "", text: "", expanded: false });
+        }
+        state.categories = imported.categories;
+        state.activeCategoryId = imported.activeCategoryId;
+        state.fields = imported.fields;
+        saveState();
+        render();
+        showStatus("Import completed.");
+      } catch {
+        showStatus("Import failed: invalid JSON file.", "err");
+      }
+    });
+
+    function createId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    }
+    function formatDateForFile(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      const hh = String(date.getHours()).padStart(2, "0");
+      const mm = String(date.getMinutes()).padStart(2, "0");
+      const ss = String(date.getSeconds()).padStart(2, "0");
+      return y + m + d + "-" + hh + mm + ss;
+    }
+    function showStatus(message, type = "ok") {
+      statusEl.textContent = message;
+      statusEl.className = "status " + (type === "err" ? "err" : "ok");
+      window.clearTimeout(showStatus._timer);
+      showStatus._timer = window.setTimeout(() => {
+        statusEl.textContent = "";
+        statusEl.className = "status";
+      }, 1400);
+    }
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showStatus("Copied to clipboard.");
+      } catch {
+        showStatus("Clipboard copy failed.", "err");
+      }
+    }
+    async function saveBackupJson(fileName, jsonText) {
+      if (window.showSaveFilePicker) {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: fileName,
+          types: [{ description: "JSON Files", accept: { "application/json": [".json"] } }]
+        });
+        const writable = await handle.createWritable();
+        await writable.write(jsonText);
+        await writable.close();
+        return;
+      }
+      const blob = new Blob([jsonText], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+    function normalizeImportedState(payload) {
+      if (Array.isArray(payload)) {
+        const defaultCategoryId = createId();
+        return {
+          categories: [{ id: defaultCategoryId, name: DEFAULT_CATEGORY_NAME }],
+          activeCategoryId: defaultCategoryId,
+          fields: payload.map((i) => ({
+            id: typeof i.id === "string" && i.id ? i.id : createId(),
+            categoryId: defaultCategoryId,
+            subject: typeof i.subject === "string" ? i.subject : "",
+            text: typeof i.text === "string" ? i.text : "",
+            expanded: false
+          }))
+        };
+      }
+      const parsedCategories = payload && Array.isArray(payload.categories)
+        ? payload.categories.map((c) => ({
+            id: typeof c.id === "string" && c.id ? c.id : createId(),
+            name: typeof c.name === "string" && c.name.trim() ? c.name.trim() : "Untitled"
+          }))
+        : [];
+      const categories = parsedCategories.length ? parsedCategories : [{ id: createId(), name: DEFAULT_CATEGORY_NAME }];
+      const activeCategoryId = categories.some((c) => c.id === payload.activeCategoryId) ? payload.activeCategoryId : categories[0].id;
+      const validIds = new Set(categories.map((c) => c.id));
+      const sourceFields = payload && Array.isArray(payload.fields) ? payload.fields : [];
+      const fields = sourceFields.map((i) => ({
+        id: typeof i.id === "string" && i.id ? i.id : createId(),
+        categoryId: validIds.has(i.categoryId) ? i.categoryId : activeCategoryId,
+        subject: typeof i.subject === "string" ? i.subject : "",
+        text: typeof i.text === "string" ? i.text : "",
+        expanded: false
+      }));
+      return { categories, activeCategoryId, fields };
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const categoryId = createId();
+          return {
+            categories: [{ id: categoryId, name: DEFAULT_CATEGORY_NAME }],
+            activeCategoryId: categoryId,
+            fields: [{ id: createId(), categoryId, subject: "", text: "", expanded: false }]
+          };
+        }
+        return normalizeImportedState(JSON.parse(raw));
+      } catch {
+        const categoryId = createId();
+        return {
+          categories: [{ id: categoryId, name: DEFAULT_CATEGORY_NAME }],
+          activeCategoryId: categoryId,
+          fields: [{ id: createId(), categoryId, subject: "", text: "", expanded: false }]
+        };
+      }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 2,
+        categories: state.categories,
+        activeCategoryId: state.activeCategoryId,
+        fields: state.fields.map((i) => ({ id: i.id, categoryId: i.categoryId, subject: i.subject || "", text: i.text || "" }))
+      }));
+    }
+    function ensureStateIntegrity() {
+      if (!Array.isArray(state.categories) || state.categories.length === 0) {
+        const categoryId = createId();
+        state.categories = [{ id: categoryId, name: DEFAULT_CATEGORY_NAME }];
+        state.activeCategoryId = categoryId;
+      }
+      if (!state.categories.some((c) => c.id === state.activeCategoryId)) state.activeCategoryId = state.categories[0].id;
+    }
+    function getActiveCategoryName() {
+      const active = state.categories.find((c) => c.id === state.activeCategoryId);
+      return active ? active.name : DEFAULT_CATEGORY_NAME;
+    }
+    function render() {
+      renderCategories();
+      renderFields();
+    }
+    function renderCategories() {
+      categoryListEl.innerHTML = "";
+      activeCategoryLabelEl.textContent = "Category: " + getActiveCategoryName();
+      state.categories.forEach((category) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "category-btn" + (category.id === state.activeCategoryId ? " active" : "");
+        btn.textContent = category.name;
+        btn.addEventListener("click", () => {
+          state.activeCategoryId = category.id;
+          saveState();
+          render();
+        });
+        categoryListEl.appendChild(btn);
+      });
+    }
+    function renderFields() {
+      listEl.innerHTML = "";
+      const activeFields = state.fields.filter((f) => f.categoryId === state.activeCategoryId);
+      if (activeFields.length === 0) {
+        const empty = document.createElement("article");
+        empty.className = "item";
+        empty.textContent = "No fields in this category yet. Click + Add New Field.";
+        listEl.appendChild(empty);
+        return;
+      }
+      activeFields.forEach((field) => {
+        const index = state.fields.findIndex((f) => f.id === field.id);
+        const item = document.createElement("article");
+        item.className = "item";
+        const topRow = document.createElement("div");
+        topRow.className = "top-row";
+        const subjectWrap = document.createElement("div");
+        subjectWrap.className = "subject-wrap";
+        const subjectInput = document.createElement("input");
+        subjectInput.className = "subject-input";
+        subjectInput.type = "text";
+        subjectInput.placeholder = "Subject";
+        subjectInput.value = field.subject || "";
+        const toolbar = document.createElement("div");
+        toolbar.className = "toolbar";
+        const editBtn = button("Edit");
+        const saveBtn = button("Save");
+        const removeBtn = button("Delete", "danger");
+        saveBtn.style.display = "none";
+        const display = document.createElement("div");
+        display.className = "display";
+        display.title = "Click to copy text";
+        display.textContent = field.text || "(Empty text)";
+        display.classList.toggle("collapsed", !field.expanded);
+        const toggleWrap = document.createElement("div");
+        toggleWrap.className = "toggle-wrap";
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "toggle-btn";
+        toggleBtn.textContent = field.expanded ? "See less" : "See more";
+        const editor = document.createElement("textarea");
+        editor.className = "editor";
+        editor.value = field.text;
+        editor.style.display = "none";
+        editor.placeholder = "Type your text here...";
+        autoSizeEditor(editor);
+
+        subjectInput.addEventListener("input", () => { state.fields[index].subject = subjectInput.value; saveState(); });
+        display.addEventListener("click", () => copyText(state.fields[index].text));
+        toggleBtn.addEventListener("click", () => {
+          state.fields[index].expanded = !state.fields[index].expanded;
+          saveState();
+          display.classList.toggle("collapsed", !state.fields[index].expanded);
+          toggleBtn.textContent = state.fields[index].expanded ? "See less" : "See more";
+        });
+        editBtn.addEventListener("click", () => {
+          editor.value = state.fields[index].text;
+          autoSizeEditor(editor);
+          display.style.display = "none";
+          toggleWrap.style.display = "none";
+          editor.style.display = "block";
+          editBtn.style.display = "none";
+          saveBtn.style.display = "inline-block";
+          editor.focus();
+        });
+        saveBtn.addEventListener("click", () => {
+          state.fields[index].text = editor.value;
+          saveState();
+          display.textContent = state.fields[index].text || "(Empty text)";
+          editor.style.display = "none";
+          display.style.display = "block";
+          toggleWrap.style.display = "flex";
+          display.classList.toggle("collapsed", !state.fields[index].expanded);
+          saveBtn.style.display = "none";
+          editBtn.style.display = "inline-block";
+          showStatus("Text saved.");
+        });
+        removeBtn.addEventListener("click", () => {
+          state.fields.splice(index, 1);
+          if (!state.fields.some((f) => f.categoryId === state.activeCategoryId)) {
+            state.fields.push({ id: createId(), categoryId: state.activeCategoryId, subject: "", text: "", expanded: false });
+          }
+          saveState();
+          renderFields();
+          showStatus("Field deleted.");
+        });
+        editor.addEventListener("keydown", (event) => {
+          if ((event.ctrlKey || event.metaKey) && event.key === "Enter") saveBtn.click();
+        });
+        editor.addEventListener("input", () => autoSizeEditor(editor));
+
+        subjectWrap.appendChild(subjectInput);
+        toggleWrap.appendChild(toggleBtn);
+        toolbar.append(editBtn, saveBtn, removeBtn);
+        topRow.append(subjectWrap, toolbar);
+        item.append(topRow, display, toggleWrap, editor);
+        listEl.appendChild(item);
+      });
+    }
+    function openCategoryModal() {
+      categoryNameInputEl.value = "";
+      categoryModalEl.style.display = "flex";
+      categoryNameInputEl.focus();
+    }
+    function closeCategoryModal() { categoryModalEl.style.display = "none"; }
+    function createCategoryFromModal() {
+      const name = categoryNameInputEl.value.trim();
+      if (!name) return showStatus("Category name is required.", "err");
+      if (state.categories.some((c) => c.name.toLowerCase() === name.toLowerCase())) {
+        return showStatus("Category name already exists.", "err");
+      }
+      const id = createId();
+      state.categories.push({ id, name });
+      state.activeCategoryId = id;
+      state.fields.push({ id: createId(), categoryId: id, subject: "", text: "", expanded: false });
+      saveState();
+      closeCategoryModal();
+      render();
+      showStatus("Category created.");
+    }
+
+    function renameActiveCategory() {
+      const active = state.categories.find((c) => c.id === state.activeCategoryId);
+      if (!active) return;
+      const nextName = window.prompt("Rename category:", active.name);
+      if (nextName === null) return;
+      const name = nextName.trim();
+      if (!name) return showStatus("Category name is required.", "err");
+      if (state.categories.some((c) => c.id !== active.id && c.name.toLowerCase() === name.toLowerCase())) {
+        return showStatus("Category name already exists.", "err");
+      }
+      active.name = name;
+      saveState();
+      renderCategories();
+      showStatus("Category renamed.");
+    }
+
+    function deleteActiveCategory() {
+      if (state.categories.length <= 1) {
+        showStatus("Cannot delete the only category.", "err");
+        return;
+      }
+      const active = state.categories.find((c) => c.id === state.activeCategoryId);
+      if (!active) return;
+      const target = state.categories.find((c) => c.id !== active.id);
+      const ok = window.confirm(
+        'Delete category "' + active.name + '"?\nFields will be moved to "' + target.name + '".'
+      );
+      if (!ok) return;
+
+      state.fields.forEach((f) => {
+        if (f.categoryId === active.id) f.categoryId = target.id;
+      });
+      state.categories = state.categories.filter((c) => c.id !== active.id);
+      state.activeCategoryId = target.id;
+      saveState();
+      render();
+      showStatus("Category deleted.");
+    }
+    function button(label, type = "") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = label;
+      btn.className = "btn" + (type ? " " + type : "");
+      return btn;
+    }
+    function autoSizeEditor(editorEl) {
+      editorEl.style.height = "auto";
+      editorEl.style.height = editorEl.scrollHeight + "px";
+    }
+  </script>
+</body>
+</html>

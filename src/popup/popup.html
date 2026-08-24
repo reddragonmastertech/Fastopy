@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fastopy</title>
+    <link rel="stylesheet" href="../styles/theme.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body class="popup">
+    <header class="pop-header">
+      <div class="brand">
+        <img class="brand-mark" src="../../icons/icon-32.png" alt="" width="20" height="20" />
+        <span class="brand-name">Fastopy</span>
+        <span id="pinCount" class="chip"></span>
+      </div>
+      <button id="optionsBtn" class="icon-btn spin-on-hover" type="button" title="Manage snippets" aria-label="Manage snippets"></button>
+    </header>
+
+    <div id="searchWrap" class="search-wrap" hidden>
+      <span id="searchIcon" class="search-icon"></span>
+      <input id="search" class="search-input" type="search" placeholder="Filter pinned snippets…" autocomplete="off" />
+    </div>
+
+    <main id="pinList" class="pin-list" aria-live="polite"></main>
+
+    <footer class="pop-footer">
+      <span class="hint">Click a snippet to copy</span>
+      <button id="manageBtn" class="link-btn" type="button">Manage snippets</button>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

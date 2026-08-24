@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Fastopy",
+  "version": "0.1.0",
+  "description": "Click-to-copy text snippets, organised by category, with your favourites pinned to the toolbar popup.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Fastopy — pinned snippets",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage", "clipboardWrite"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "fastopy@fastopy.local",
+      "strict_min_version": "115.0"
+    }
+  }
+}

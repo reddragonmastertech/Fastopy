@@ -1,0 +1,50 @@
+# --- packaging output -------------------------------------------------------
+dist/
+build/
+web-ext-artifacts/
+*.zip
+*.xpi
+
+# --- signing material — never commit these ----------------------------------
+# *.pem is the private key Chrome generates when you "Pack extension"; whoever
+# holds it can publish updates that impersonate your extension.
+*.pem
+*.crx
+*.p12
+key.json
+
+# --- dependencies / tooling (if a build step is added later) ----------------
+node_modules/
+.pnpm-store/
+.yarn/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+.parcel-cache/
+.web-extension-id
+
+# --- secrets ----------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- personal snippet data --------------------------------------------------
+# Exported backups contain your real snippets (addresses, templates, tokens…).
+clipboard-backup-*.json
+fastopy-backup-*.json
+*.crswap
+
+# --- editor / OS noise ------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- local agent settings ---------------------------------------------------
+.claude/settings.local.json

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fastopy — Snippet manager</title>
+    <link rel="stylesheet" href="../styles/theme.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body class="options">
+    <main class="wrap">
+      <div class="layout">
+        <aside class="sidebar">
+          <h2 class="side-title">Categories</h2>
+          <div id="categoryList" class="category-list"></div>
+          <div class="category-actions">
+            <button id="newCategoryBtn" class="btn primary" type="button">New</button>
+            <button id="renameCategoryBtn" class="btn" type="button">Rename</button>
+            <button id="deleteCategoryBtn" class="btn danger" type="button">Delete</button>
+          </div>
+          <div class="side-note">
+            <span id="pinnedBadge" class="pinned-badge">0 pinned</span>
+            <p>Pinned snippets appear in the toolbar popup for one-click copying.</p>
+          </div>
+        </aside>
+
+        <section class="content">
+          <header class="header">
+            <div class="header-text">
+              <h1>
+                <img class="title-mark" src="../../icons/icon-32.png" alt="" width="26" height="26" />
+                Fastopy snippets
+              </h1>
+              <div id="activeCategoryLabel" class="sub"></div>
+            </div>
+            <div class="header-actions">
+              <button id="exportBtn" class="btn" type="button">Export JSON</button>
+              <button id="importBtn" class="btn" type="button">Import JSON</button>
+              <button id="addBtn" class="btn primary" type="button">Add snippet</button>
+              <input id="importInput" type="file" accept=".json,application/json" hidden />
+            </div>
+          </header>
+
+          <section id="list" class="grid"></section>
+          <div id="status" class="status" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="promptDialog" class="dialog">
+      <form method="dialog" class="dialog-form">
+        <h2 id="promptTitle" class="dialog-title">Create category</h2>
+        <p id="promptMessage" class="dialog-message"></p>
+        <input id="promptInput" class="dialog-input" type="text" autocomplete="off" />
+        <div class="dialog-actions">
+          <button id="promptCancel" class="btn" type="button">Cancel</button>
+          <button id="promptConfirm" class="btn primary" type="button">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
